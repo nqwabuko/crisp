@@ -7,3 +7,11 @@ Halcyon
 Halcyon's
 IFTTT
 workstream
+CPO
+OCPI
+AMPECO
+UAT
+CDR
+Hubject
+Gireve
+R2
