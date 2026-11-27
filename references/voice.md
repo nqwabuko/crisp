@@ -63,6 +63,10 @@ cultivate, endeavour/endeavor, paramount.
   recognised". Name the source or drop the claim to what you know.
 - `phrase:significance`: "marks a major milestone", "the future looks bright".
   Say what changed and for whom.
+- `phrase:verdict-line`: "This is an important improvement.", "That's a big
+  deal." A sentence that only grades the last one. Replace it with what
+  improved and why this reader cares, or cut it if the sentence before already
+  says so.
 - `phrase:doc-narration`: "This guide will walk you through...". Start with
   the first step.
 - `heading:title-case` / `heading:emoji`: headings in sentence case, no emoji.

@@ -473,6 +473,18 @@ pub static DETELL_FLAG: LazyLock<Vec<FlagRule>> = LazyLock::new(|| {
                 r"|\bthe future (?:looks|is) bright\b|\b(?:an|a) (?:enduring|lasting) legacy\b",
             )),
         ),
+        // The verdict line: a whole sentence that only grades what came
+        // before. "This is an important improvement." Only when the sentence
+        // ends right after the noun (at most two words), so "This is an
+        // important change to the tariff engine" says something and stays.
+        rule(
+            "phrase:verdict-line",
+            re(concat!(
+                r"(?m)(?:^|[.!?:]\s+)(?:This|That|It)(?: is| was|['\x{2019}]s)",
+                r" (?:a|an) (?:(?:really|very|truly) )?(?:important|significant|major|key|big",
+                r"|huge|crucial|critical|meaningful|massive|real) \w+(?: \w+)?[.!]",
+            )),
+        ),
         // A document announcing what it is about to do. "This document
         // describes" is left alone: formal documents (a tender response) open
         // that way on purpose. "In this post we'll cover" is `phrase:we-will`.
@@ -1488,6 +1500,8 @@ mod tests {
                 "phrase:borrowed-authority",
             ),
             ("The launch marks a major milestone.", "phrase:significance"),
+            ("This is an important improvement.", "phrase:verdict-line"),
+            ("It cut retries. That's a big deal.", "phrase:verdict-line"),
             (
                 "This guide will walk you through setup.",
                 "phrase:doc-narration",
@@ -1516,6 +1530,8 @@ mod tests {
         for text in [
             "That's the point of the gate.",
             "This document describes the interface.",
+            "This is an important change to the tariff engine.",
+            "It is a key that opens the cabinet in bay four.",
             "The table below lists the sites.",
             "Rotate the API key and enhance the logs.",
             "# Plan for the rollout",

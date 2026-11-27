@@ -273,6 +273,12 @@ Read `references/voice.md` and `references/simplify.md`, then rewrite:
   that fail the last one, but they only catch the phrasings that are lexically
   obvious. Exposition written in plain declaratives needs your judgement: ask of
   every sentence whether this particular reader already knows it.
+- **Example before verdict.** Where a claim rests on a concrete task, decision
+  or consequence, show that first and let the claim follow, or drop the claim
+  if the example already makes it.
+- **The absent-reader test.** Could someone who wasn't there tell what was
+  decided, what is still open, and what they need to do next? If the text
+  carries any of those, make each one findable.
 - **Carry facts plainly.** See "Facts: keep them, simplify how they go in"
   below.
 - Honour the house style in `references/voice.md` Part C (no em dashes, warm and
